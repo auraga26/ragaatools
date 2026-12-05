@@ -1,35 +1,23 @@
--- Jalankan sekali di Supabase: Dashboard > SQL Editor > New query > paste > Run
+insert into products (name, category, description, cost, markup) values
+-- Free Fire
+('Free Fire 70 Diamond',   'Free Fire', 'Masukkan ID FF di kolom catatan', 9000,  null),
+('Free Fire 140 Diamond',  'Free Fire', 'Masukkan ID FF di kolom catatan', 18000, null),
+('Free Fire 355 Diamond',  'Free Fire', 'Masukkan ID FF di kolom catatan', 45000, 2000),
+('Free Fire 720 Diamond',  'Free Fire', 'Masukkan ID FF di kolom catatan', 89000, 3000),
+('Free Fire Member Mingguan', 'Free Fire', 'Masukkan ID FF di kolom catatan', 27000, null),
 
-create table if not exists products (
-  id          bigint generated always as identity primary key,
-  name        text not null,
-  category    text not null default 'Umum',
-  description text not null default '',
-  cost        integer not null,          -- harga modal dari supplier
-  markup      integer,                   -- kosong = pakai DEFAULT_MARKUP
-  active      boolean not null default true,
-  created_at  timestamptz not null default now()
-);
+-- Mobile Legends
+('Mobile Legends 86 Diamond',  'Mobile Legends', 'Catatan: ID (Server), contoh 12345678 (1234)', 19500, null),
+('Mobile Legends 172 Diamond', 'Mobile Legends', 'Catatan: ID (Server), contoh 12345678 (1234)', 39000, 1500),
+('Mobile Legends 257 Diamond', 'Mobile Legends', 'Catatan: ID (Server), contoh 12345678 (1234)', 58000, 2000),
+('Weekly Diamond Pass',        'Mobile Legends', 'Catatan: ID (Server), contoh 12345678 (1234)', 27000, null),
 
-create table if not exists orders (
-  id            text primary key,
-  product_id    bigint references products(id) on delete set null,
-  product_name  text not null,
-  cost          integer not null,        -- modal saat order dibuat
-  price         integer not null,        -- harga jual (modal + markup)
-  unique_code   integer not null,        -- kode unik agar nominal tidak kembar
-  total         integer not null,        -- yang dibayar pembeli
-  buyer_contact text not null,
-  buyer_note    text not null default '',
-  status        text not null default 'pending',  -- pending | paid | done | cancelled
-  delivery      text not null default '',         -- isi yang dikirim ke pembeli (kode/link/dll)
-  created_at    timestamptz not null default now(),
-  paid_at       timestamptz,
-  done_at       timestamptz
-);
+-- Voucher
+('Google Play Rp10.000', 'Voucher', 'Kode voucher dikirim di halaman pesanan', 10500, null),
+('Google Play Rp20.000', 'Voucher', 'Kode voucher dikirim di halaman pesanan', 20500, null),
+('Google Play Rp50.000', 'Voucher', 'Kode voucher dikirim di halaman pesanan', 50500, 1500),
 
-create index if not exists orders_status_idx on orders (status, created_at desc);
-
--- Kunci tabel: hanya server (service key) yang bisa baca/tulis.
-alter table products enable row level security;
-alter table orders   enable row level security;
+-- Pulsa
+('Pulsa Telkomsel 10.000', 'Pulsa', 'Masukkan nomor HP di kolom catatan', 10300, null),
+('Pulsa Indosat 10.000',   'Pulsa', 'Masukkan nomor HP di kolom catatan', 10500, null),
+('Pulsa XL 10.000',        'Pulsa', 'Masukkan nomor HP di kolom catatan', 10400, null);
