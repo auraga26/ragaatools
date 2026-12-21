@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010"><meta name="description" content="HYPER Downloader — unduh media publik dari TikTok, Instagram, YouTube, dan Pinterest.">
+  <title>HYPER DOWNLOADER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="nav wrap"><a class="brand" href="/"><span class="brand-mark">H</span><span>HYPER<span class="yellow">DOWNLOADER</span></span></a><span class="nav-tag"><i></i> MEDIA TOOL</span></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span></span> SIMPLE • FAST • EASY</div>
+      <h1>DOWNLOAD MEDIA<br><em>SEMUDAH ITU.</em></h1>
+      <p class="sub">Simpan video dan audio favorit dari platform pilihanmu.</p>
+      <div class="platforms"><span class="platform tiktok">♪ TikTok</span><span class="platform insta">◎ Instagram</span><span class="platform yt">▶ YouTube</span><span class="platform pin">℘ Pinterest</span></div>
+    </section>
+    <section class="download-card">
+      <div class="card-head"><div><span class="mini-label">VIDEO DOWNLOADER</span><h2>Tempel link media</h2></div><span class="bolt">↯</span></div>
+      <form id="downloadForm">
+        <label class="sr-only" for="url">URL media</label>
+        <div class="input-wrap"><span class="link-icon">↗</span><input id="url" type="url" placeholder="https://www.tiktok.com/..." autocomplete="url" required><button class="paste" type="button" id="pasteBtn">TEMPEL</button></div>
+        <div class="options">
+          <label>Kualitas video<select id="quality"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option><option value="max">Maksimal</option></select></label>
+          <label>Mode<select id="mode"><option value="auto">Video + audio</option><option value="audio">Audio saja</option><option value="mute">Video tanpa suara</option></select></label>
+        </div>
+        <button class="download-btn" id="submitBtn" type="submit"><span>DOWNLOAD SEKARANG</span><b>↗</b></button>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="results" class="results"></div>
+      <div class="secure-note"><span>✓</span> Gunakan hanya untuk konten yang boleh kamu simpan.</div>
+    </section>
+    <section class="how"><div class="section-title"><span class="mini-label">CARA PAKAI</span><h2>TIGA LANGKAH MUDAH</h2></div><div class="steps"><article><b>01</b><h3>Salin link</h3><p>Salin URL video atau media dari platform pilihan.</p></article><article><b>02</b><h3>Tempel link</h3><p>Masukkan link ke kolom dan pilih kualitas.</p></article><article><b>03</b><h3>Unduh</h3><p>Tekan tombol download jika hasil tersedia.</p></article></div></section>
+    <section class="notice"><b>INFO</b><p>Hanya konten publik yang didukung oleh mesin downloader. Konten privat, berbayar, atau dilindungi akses mungkin tidak dapat diproses.</p></section>
+  </main>
+  <footer class="wrap footer"><span>© <span id="year"></span> HYPER DOWNLOADER</span><span>POWERED BY SELF-HOSTED COBALT</span></footer>
+  <script src="/app.js" defer></script>
+</body></html>
